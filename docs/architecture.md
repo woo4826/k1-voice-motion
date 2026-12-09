@@ -1,5 +1,7 @@
 # System Architecture
 
+![K1 Voice Motion pipeline from speech or exact text to the command supervisor, motion controller, MuJoCo feedback, and run evidence.](voice-to-motion.svg)
+
 Local speech recognition supplies timestamped transcripts to the command supervisor. The supervisor resolves the motion target for the controller. MuJoCo pose, joint state, and foot contacts feed back into command execution. [Arm-switch timeline](../examples/f4-switch/timeline.json)
 
 The [audio frontend](../k1_voice/audio.py) processes 16 kHz mono PCM in 20 ms frames and closes an utterance after 180 ms of silence. WAV replay uses the audio sample clock and logs inference duration separately. Live input sends timestamped events to a separate simulation process. Exact-text replay enters at the command supervisor and isolates motion execution from recognition errors. [Runtime entry point](../k1_voice/__main__.py)

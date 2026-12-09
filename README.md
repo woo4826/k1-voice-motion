@@ -14,26 +14,7 @@ https://github.com/user-attachments/assets/d5d9e611-5df2-4b73-b4ed-f4f1954452f2
 
 ## Architecture
 
-```mermaid
-flowchart TD
-    File["Recorded WAV<br/>human speech or TTS"]
-    Mic["Live microphone"]
-    Text["Exact-text command or timeline"]
-    ASR["Local Whisper<br/>timestamped transcript"]
-    Command["Korean command supervisor<br/>resolve targets and replace active motions"]
-    Control["K1 motion controller<br/>posture and walk policy"]
-    Sim["K1 Rev.2 in MuJoCo"]
-    Check["Decision log and measured trajectory"]
-    File --> ASR
-    Mic --> ASR
-    ASR --> Command
-    Text --> Command
-    Command --> Control
-    Control --> Sim
-    Sim -. body pose and contacts .-> Control
-    Command --> Check
-    Sim --> Check
-```
+![Korean WAV or live speech goes through local Whisper to the command supervisor. Exact text enters directly. The K1 controller receives measured pose and foot contacts from MuJoCo, and the run logs commands and motion.](docs/voice-to-motion.svg)
 
 - The [audio frontend](k1_voice/audio.py) transcribes audio locally. Exact-text input starts at the command supervisor and isolates motion execution from speech recognition.
 - The [supervisor](k1_voice/commands/supervisor.py) handles correction and cancellation. The [simulator loop](k1_voice/sim/runner.py) uses measured state to advance or stop the motion.

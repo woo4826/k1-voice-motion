@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 400" width="1160" height="400"
+     role="img" aria-labelledby="title description">
+  <title id="title">K1 Voice Motion architecture</title>
+  <desc id="description">Korean WAV or live input passes through a local Whisper recognizer. Text bypasses recognition. The command supervisor can replace an active target. The K1 motion controller receives pose and foot contact feedback from MuJoCo. Decisions and measured motion are logged.</desc>
+  <style>
+    svg { --paper:#f8fafb; --card:#fff; --ink:#152938; --muted:#435769; --line:#c4d2da;
+          --accent:#126865; --path:#2c5367; --record:#e7f1f1; }
+    @media (prefers-color-scheme:dark) {
+      svg { --paper:#111920; --card:#1b2933; --ink:#edf5fb; --muted:#b4c7d4; --line:#405766;
+            --accent:#89dad7; --path:#8fb7cb; --record:#1a3638; }
+    }
+    text { font-family:system-ui, sans-serif; fill:var(--ink); }
+    .zone { fill:var(--muted); font-size:16px; font-weight:650; letter-spacing:1.4px; }
+    .name { font-size:20px; font-weight:650; }
+    .note { font-size:16px; fill:var(--muted); }
+    .small { font-size:15px; fill:var(--accent); }
+    .box { fill:var(--card); stroke:var(--line); stroke-width:1.3; }
+    .flow { fill:none; stroke:var(--path); stroke-width:2; marker-end:url(#arrow); }
+    .alt { stroke-dasharray:5 5; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7"
+            orient="auto-start-reverse">
+      <path d="m0 0 8 4-8 4z" fill="var(--path)"/>
+    </marker>
+  </defs>
+  <rect width="1160" height="400" rx="14" fill="var(--paper)" stroke="var(--line)"/>
+  <g>
+    <text class="zone" x="30" y="46">INPUT</text>
+    <text class="zone" x="282" y="46">RECOGNITION AND COMMAND</text>
+    <text class="zone" x="809" y="46">MOTION AND FEEDBACK</text>
+    <path d="M30 60H230 M282 60H750 M809 60H1129" stroke="var(--line)"/>
+  </g>
+  <g>
+    <path class="flow" d="M230 130H282"/>
+    <path class="flow" d="M475 130H531"/>
+    <path class="flow" d="M751 130H809"/>
+    <path class="flow alt" d="M230 229H500V155H531"/>
+    <path class="flow" d="M902 171V216"/>
+    <path class="flow alt" d="M1032 216V171"/>
+    <path class="flow" d="M639 171V307"/>
+    <path class="flow" d="M809 254H783V342H751"/>
+  </g>
+  <g>
+    <rect class="box" x="30" y="90" width="200" height="81" rx="8"/>
+    <text class="name" x="45" y="118">Audio input</text>
+    <text class="note" x="45" y="142">WAV or live microphone</text>
+    <rect class="box" x="30" y="197" width="200" height="64" rx="8"/>
+    <text class="name" x="45" y="224">Exact text</text>
+    <text class="note" x="45" y="247">Command or timeline</text>
+    <text class="small" x="280" y="219">Bypasses speech recognition</text>
+
+    <rect class="box" x="282" y="90" width="193" height="81" rx="8"/>
+    <text class="name" x="297" y="119">Local Whisper</text>
+    <text class="note" x="297" y="145">Timestamped transcript</text>
+    <rect class="box" x="531" y="90" width="220" height="81" rx="8"/>
+    <text class="name" x="546" y="119">Command routing</text>
+    <text class="note" x="546" y="145">Resolve or replace target</text>
+
+    <rect class="box" x="809" y="90" width="320" height="81" rx="8"/>
+    <text class="name" x="824" y="119">K1 motion controller</text>
+    <text class="note" x="824" y="145">Posture control and walk policy</text>
+    <text class="small" x="1040" y="189">Pose and</text>
+    <text class="small" x="1040" y="208">foot contact</text>
+    <rect class="box" x="809" y="216" width="320" height="76" rx="8"/>
+    <text class="name" x="824" y="245">K1 Rev.2 in MuJoCo</text>
+    <text class="note" x="824" y="271">Simulated body and joint state</text>
+
+    <rect x="424" y="307" width="327" height="70" rx="8" fill="var(--record)" stroke="var(--line)"/>
+    <text class="name" x="440" y="336">Run evidence</text>
+    <text class="note" x="440" y="360">Accepted targets and measured trajectory</text>
+  </g>
+</svg>
