@@ -1,0 +1,95 @@
+# K1 Rev.2 nominal settings from the pinned Cyclo SuperMimic task.
+# These values are inputs to the local MuJoCo reference generator.
+joint_properties:
+  left_hip_pitch_joint:
+    default_position: -0.3
+    stiffness: 76.5
+    damping: 4.87
+  left_hip_roll_joint:
+    default_position: 0.0
+    stiffness: 76.5
+    damping: 4.87
+  left_hip_yaw_joint:
+    default_position: 0.0
+    stiffness: 76.5
+    damping: 4.87
+  left_knee_joint:
+    default_position: 0.63
+    stiffness: 76.5
+    damping: 4.87
+  left_ankle_pitch_joint:
+    default_position: -0.33
+    stiffness: 76.5
+    damping: 4.87
+  left_ankle_roll_joint:
+    default_position: 0.0
+    stiffness: 22.3
+    damping: 1.42
+  right_hip_pitch_joint:
+    default_position: -0.3
+    stiffness: 76.5
+    damping: 4.87
+  right_hip_roll_joint:
+    default_position: 0.0
+    stiffness: 76.5
+    damping: 4.87
+  right_hip_yaw_joint:
+    default_position: 0.0
+    stiffness: 76.5
+    damping: 4.87
+  right_knee_joint:
+    default_position: 0.63
+    stiffness: 76.5
+    damping: 4.87
+  right_ankle_pitch_joint:
+    default_position: -0.33
+    stiffness: 76.5
+    damping: 4.87
+  right_ankle_roll_joint:
+    default_position: 0.0
+    stiffness: 22.3
+    damping: 1.42
+  waist_yaw_joint:
+    default_position: 0.0
+    stiffness: 76.5
+    damping: 4.87
+  left_shoulder_pitch_joint:
+    default_position: 0.2
+    stiffness: 22.3
+    damping: 1.42
+  left_shoulder_roll_joint:
+    default_position: 0.2
+    stiffness: 22.3
+    damping: 1.42
+  left_shoulder_yaw_joint:
+    default_position: 0.0
+    stiffness: 22.3
+    damping: 1.42
+  left_elbow_joint:
+    default_position: 0.95
+    stiffness: 22.3
+    damping: 1.42
+  left_wrist_roll_joint:
+    default_position: 0.0
+    stiffness: 22.3
+    damping: 1.42
+  right_shoulder_pitch_joint:
+    default_position: 0.2
+    stiffness: 22.3
+    damping: 1.42
+  right_shoulder_roll_joint:
+    default_position: -0.2
+    stiffness: 22.3
+    damping: 1.42
+  right_shoulder_yaw_joint:
+    default_position: 0.0
+    stiffness: 22.3
+    damping: 1.42
+  right_elbow_joint:
+    default_position: 0.95
+    stiffness: 22.3
+    damping: 1.42
+  right_wrist_roll_joint:
+    default_position: 0.0
+    stiffness: 22.3
+    damping: 1.42

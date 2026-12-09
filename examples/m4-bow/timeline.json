@@ -1,0 +1,33 @@
+{
+  "source": "published_exact_transcript",
+  "duration_s": 17.0,
+  "events": [
+    {
+      "kind": "utterance",
+      "id": 1,
+      "asr_raw": "몸을 조금 더 낮춰 주세요",
+      "transcript": "몸을 조금 더 낮춰 주세요",
+      "at_s": 2.59,
+      "onset_s": 1.01,
+      "last_voiced_s": 2.43
+    },
+    {
+      "kind": "utterance",
+      "id": 2,
+      "asr_raw": "상체만 앞으로 살짝 굽혀 줘",
+      "transcript": "상체만 앞으로 살짝 굽혀 줘",
+      "at_s": 8.21,
+      "onset_s": 6.39,
+      "last_voiced_s": 8.05
+    },
+    {
+      "kind": "utterance",
+      "id": 3,
+      "asr_raw": "다시 그 자리에서 똑바로 서 줘",
+      "transcript": "다시 그 자리에서 똑바로 서 줘",
+      "at_s": 13.41,
+      "onset_s": 11.7,
+      "last_voiced_s": 13.25
+    }
+  ]
+}

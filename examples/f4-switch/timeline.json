@@ -1,0 +1,33 @@
+{
+  "source": "published_exact_transcript",
+  "duration_s": 13.06,
+  "events": [
+    {
+      "kind": "utterance",
+      "id": 1,
+      "asr_raw": "지금 왼팔만 위로 들어 줘",
+      "transcript": "지금 왼팔만 위로 들어 줘",
+      "at_s": 2.41,
+      "onset_s": 1.01,
+      "last_voiced_s": 2.25
+    },
+    {
+      "kind": "utterance",
+      "id": 2,
+      "asr_raw": "아니, 오른팔만 위로 올려 줘",
+      "transcript": "아니, 오른팔만 위로 올려 줘",
+      "at_s": 6.3,
+      "onset_s": 4.5,
+      "last_voiced_s": 6.14
+    },
+    {
+      "kind": "utterance",
+      "id": 3,
+      "asr_raw": "기본 자세를 다시 잡아 줘",
+      "transcript": "기본 자세를 다시 잡아 줘",
+      "at_s": 9.57,
+      "onset_s": 7.99,
+      "last_voiced_s": 9.41
+    }
+  ]
+}

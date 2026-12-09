@@ -1,0 +1,33 @@
+{
+  "source": "published_exact_transcript",
+  "duration_s": 21.14,
+  "events": [
+    {
+      "kind": "utterance",
+      "id": 1,
+      "asr_raw": "제자리에서 몸을 왼쪽으로 딱 반 바퀴 돌려 줘",
+      "transcript": "제자리에서 몸을 왼쪽으로 딱 반 바퀴 돌려 줘",
+      "at_s": 4.0,
+      "onset_s": 1.01,
+      "last_voiced_s": 3.84
+    },
+    {
+      "kind": "utterance",
+      "id": 2,
+      "asr_raw": "앞으로 딱 한 걸음만 내디뎌 주세요",
+      "transcript": "앞으로 딱 한 걸음만 내디뎌 주세요",
+      "at_s": 12.85,
+      "onset_s": 10.79,
+      "last_voiced_s": 12.69
+    },
+    {
+      "kind": "utterance",
+      "id": 3,
+      "asr_raw": "이 자리에서 곧게 서 줘",
+      "transcript": "이 자리에서 곧게 서 줘",
+      "at_s": 17.65,
+      "onset_s": 16.34,
+      "last_voiced_s": 17.49
+    }
+  ]
+}
