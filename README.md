@@ -8,7 +8,7 @@ Control a simulated ROBOTIS K1 Rev.2 with Korean commands. A new command can rep
 
 **Left arm → right arm → standing.** Korean TTS asks K1 to lift its left arm, switches the request to the right arm while the first movement is active, and then returns it to the default pose. The subtitles show the input and the elapsed time of the recorded MuJoCo run.
 
-[Open the demo video](examples/f4-switch/arm-switch-demo.mp4)
+https://github.com/user-attachments/assets/d5d9e611-5df2-4b73-b4ed-f4f1954452f2
 
 [Download the MP4 with audio](https://raw.githubusercontent.com/woo4826/k1-voice-motion/main/examples/f4-switch/arm-switch-demo.mp4) · [Replay the exact-text command timeline](examples/f4-switch/timeline.json)
 
