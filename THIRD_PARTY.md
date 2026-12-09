@@ -9,3 +9,4 @@
 ## 음성 모델
 
 - Apple Silicon의 MLX Whisper는 `mlx-community/whisper-large-v3-turbo`의 `a4aaeec0636e6fef84abdcbe3544cb2bf7e9f6fb`를, Faster Whisper는 `Systran/faster-whisper-small`의 `536b0662742c02347bc0e980a01041f333bce120`을 받습니다. 본 저장소는 모델 파일 대신 다운로드 위치와 지문을 제공합니다. [MLX 모델](https://huggingface.co/mlx-community/whisper-large-v3-turbo) · [CTranslate2 모델](https://huggingface.co/Systran/faster-whisper-small) · [OpenAI Whisper 라이선스](https://github.com/openai/whisper/blob/main/LICENSE)
+- 팔 전환 시연의 음성은 Supertonic 3의 공개 F4 프리셋으로 합성했습니다. 저장소에는 시연 영상만 들어 있으며 합성 모델이나 음색 프리셋은 포함하지 않습니다. [Supertonic 3 모델 카드](https://huggingface.co/Supertone/supertonic-3) · [고정 버전 라이선스와 출력 조건](https://huggingface.co/Supertone/supertonic-3/blob/3cadd1ee6394adea1bd021217a0e650ede09a323/LICENSE)

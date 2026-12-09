@@ -1,8 +1,43 @@
 # K1 Voice Motion
 
-Send Korean commands to a simulated ROBOTIS K1 Rev.2. The controller resolves each command against the current robot state and records the resulting MuJoCo trajectory. Local speech recognition is optional.
+Control a simulated ROBOTIS K1 Rev.2 with Korean commands. A new command can replace an active motion, and the run records what the robot actually did in MuJoCo.
 
-**Arm-switch demo.** “지금 왼팔만 위로 들어 줘” → “아니, 오른팔만 위로 올려 줘” → “기본 자세를 다시 잡아 줘.” [Korean command timeline](examples/f4-switch/timeline.json) · [System architecture](docs/architecture.md)
+[Demo](#demo) · [Architecture](#architecture) · [Quick start](#quick-start) · [Test with your own voice](#test-with-your-own-voice)
+
+## Demo
+
+**Left arm → right arm → standing.** Korean TTS asks K1 to lift its left arm, switches the request to the right arm while the first movement is active, and then returns it to the default pose. The subtitles show the input and the elapsed time of the recorded MuJoCo run.
+
+[Open the demo video](examples/f4-switch/arm-switch-demo.mp4)
+
+[Download the MP4 with audio](https://raw.githubusercontent.com/woo4826/k1-voice-motion/main/examples/f4-switch/arm-switch-demo.mp4) · [Replay the exact-text command timeline](examples/f4-switch/timeline.json)
+
+## Architecture
+
+```mermaid
+flowchart TD
+    File["Recorded WAV<br/>human speech or TTS"]
+    Mic["Live microphone"]
+    Text["Exact-text command or timeline"]
+    ASR["Local Whisper<br/>timestamped transcript"]
+    Command["Korean command supervisor<br/>resolve targets and replace active motions"]
+    Control["K1 motion controller<br/>posture and walk policy"]
+    Sim["K1 Rev.2 in MuJoCo"]
+    Check["Decision log and measured trajectory"]
+    File --> ASR
+    Mic --> ASR
+    ASR --> Command
+    Text --> Command
+    Command --> Control
+    Control --> Sim
+    Sim -. body pose and contacts .-> Control
+    Command --> Check
+    Sim --> Check
+```
+
+- The [audio frontend](k1_voice/audio.py) transcribes audio locally. Exact-text input starts at the command supervisor and isolates motion execution from speech recognition.
+- The [supervisor](k1_voice/commands/supervisor.py) handles correction and cancellation. The [simulator loop](k1_voice/sim/runner.py) uses measured state to advance or stop the motion.
+- The run records ASR output, accepted or cancelled commands, and measured body and joint positions. [System details](docs/architecture.md) · [How to read run logs](docs/usage.md#출력-읽기)
 
 ## Quick start
 
@@ -33,10 +68,25 @@ python -m k1_voice demo m4-bow --out artifacts/bow-demo
 python -m k1_voice verify m4-bow artifacts/bow-demo
 ```
 
-### Try your own command or audio
+## Test with your own voice
 
-- Run `python -m k1_voice text "왼팔 상박 위로 살짝 올려"` for a single exact command.
-- For your own audio, run `python -m k1_voice setup --asr faster` on Ubuntu or `python -m k1_voice setup --asr mlx` on Apple Silicon. These commands download the pinned speech model and verify its weights. `wav` accepts a local 16 kHz mono PCM16 file, and `mic` supports optional live input. [Usage and output guide](docs/usage.md) · [Model sources](THIRD_PARTY.md#음성-모델)
+After the quick start, install the speech model with `python -m k1_voice setup --asr mlx` on Apple Silicon or `python -m k1_voice setup --asr faster` on Ubuntu. Say a short Korean command, such as “왼팔 들어” or “멈춰”.
+
+**Play back a recording.** Convert your own speech to 16 kHz mono PCM16 WAV.
+
+```bash
+ffmpeg -i my-recording.m4a -ar 16000 -ac 1 -c:a pcm_s16le command.wav
+python -m k1_voice wav command.wav --out artifacts/recorded-voice
+```
+
+**Use a live microphone.** List inputs first, then replace `0` with the device number you want to use.
+
+```bash
+python -m k1_voice devices
+python -m k1_voice mic --device 0 --seconds 30 --out artifacts/live-voice
+```
+
+Live mode applies results that arrive within one second of the end of an utterance. On a slower CPU, WAV replay is the easier way to check recognition. The video above uses TTS, and the live commands are for trying your own microphone. [Usage and timing details](docs/usage.md#wav와-마이크) · [Speech model sources](THIRD_PARTY.md#음성-모델)
 
 ## Text demos
 
@@ -57,8 +107,8 @@ python -m k1_voice verify m4-bow artifacts/bow-demo
 k1_voice/audio.py     PCM input, speech endpointing, and local ASR
 k1_voice/commands/    Korean command interpretation and preemption
 k1_voice/sim/        K1 controller, MuJoCo execution, and body traces
-examples/           Exact-text demo timelines
+examples/            Demo video and exact-text timelines
 docs/               Architecture, usage, and evaluation
 ```
 
-[Architecture](docs/architecture.md) · [Improvement guide](docs/improvement.md) · [Third-party notices](THIRD_PARTY.md)
+[Improvement guide](docs/improvement.md) · [Third-party notices](THIRD_PARTY.md)
